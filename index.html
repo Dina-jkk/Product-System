@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Pro Manager</title>
+    
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold main-gradient-text">Product Management System</h1>
+        <p class="text-info">Elevate your inventory management experience</p>
+    </div>
+
+    <!-- Input Card -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="glass-card p-4 p-md-5">
+                <div class="row g-4">
+                    <div class="col-12">
+                        <label class="form-label small-title">Product Name</label>
+                        <input oninput="validateName()" id="productName" class="form-control custom-input" placeholder="Enter product name...">
+                        <div id="nameError" class="error-msg text-danger d-none"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small-title">Price (EGP)</label>
+                        <input oninput="validatePrice()" id="productPrice" type="number" class="form-control custom-input" >
+                        <div id="priceError" class="error-msg text-danger d-none"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small-title">Category</label>
+                        <select id="productCategory" class="form-select custom-input">
+                            <option value="">Choose Category</option>
+                            <option>Phone</option>
+                            <option>TV</option>
+                            <option>Laptop</option>
+                            <option>Smart Watch</option>
+                            <option>Tablets</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small-title">Product Image</label>
+                        <input onchange="validateImage()" type="file" id="productImage" class="form-control custom-input">
+                        <div id="imageError" class="error-msg text-danger d-none"></div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small-title">Description</label>
+                        <textarea oninput="validateDesc()" id="productDisc" class="form-control custom-input" rows="3" placeholder="Describe your product..."></textarea>
+                        <div id="descError" class="error-msg text-danger d-none"></div>
+                    </div>
+
+                    <div class="col-12 text-center mt-4">
+                        <button onclick="addProduct()" id="addBtn" class="btn btn-gradient w-100">Add Product</button>
+                        <button onclick="updateProduct()" id="updateBtn" class="btn btn-warning w-100 d-none fw-bold text-white shadow-sm">Update Product Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search & Filter Area -->
+    <div class="row g-3 mb-5 align-items-center">
+        <div class="col-md-8">
+            <div class="search-wrapper">
+                <input oninput="searchProduct()" id="searchProduct" type="search" class="form-control search-input" placeholder="Search by name...">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <select id="filterCategory" onchange="filterByCategory()" class="form-select search-input">
+                <option value="all">All Categories</option>
+                <option>Phone</option>
+                <option>TV</option>
+                <option>Laptop</option>
+                <option>Smart Watch</option>
+                <option>Tablets</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="text-white">Products Count: <span id="productCount">0</span></h5></div><div class="row g-4" id="row"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="main.js"></script>
+</body>
+</html>
